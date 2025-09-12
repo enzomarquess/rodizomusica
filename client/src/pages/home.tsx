@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Music, Clock, Users, Search, Menu, ChevronLeft, ChevronRight, User } from "lucide-react";
+import { Music, Clock, Users, Search, Menu, ChevronLeft, ChevronRight, User, Info } from "lucide-react";
 import { useState } from "react";
 import { Track } from "@shared/schema";
 import MusicPlayer from "@/components/MusicPlayer";
@@ -8,6 +8,7 @@ import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Link } from "wouter";
 
 interface Stats {
   totalTracks: number;
@@ -88,12 +89,16 @@ export default function Home() {
           <nav className="space-y-2">
             <a href="#" className="flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium text-primary bg-muted">
               <Music className="w-5 h-5" />
-              <span>Your Library</span>
+              <span>Sua Biblioteca</span>
             </a>
             <a href="#" className="flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
               <Clock className="w-5 h-5" />
-              <span>Recently Played</span>
+              <span>Tocadas Recentemente</span>
             </a>
+            <Link href="/sobre" className="flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+              <Info className="w-5 h-5" />
+              <span>Sobre Nós</span>
+            </Link>
           </nav>
         </div>
       </aside>
@@ -135,7 +140,7 @@ export default function Home() {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
                 type="text"
-                placeholder="Search for artists, songs..."
+                placeholder="Buscar por artistas, músicas..."
                 className="w-80 pl-10"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -152,8 +157,8 @@ export default function Home() {
         <div className="p-6">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-2">Your Music Library</h2>
-              <p className="text-muted-foreground">Discover and play your independent music collection</p>
+              <h2 className="text-2xl font-bold mb-2">Sua Biblioteca de Músicas</h2>
+              <p className="text-muted-foreground">Descubra e toque sua coleção de música independente</p>
             </div>
 
             {/* Stats Cards */}
@@ -166,7 +171,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold" data-testid="total-tracks">{stats.totalTracks}</p>
-                      <p className="text-muted-foreground text-sm">Total Tracks</p>
+                      <p className="text-muted-foreground text-sm">Total de Faixas</p>
                     </div>
                   </div>
                 </div>
@@ -178,7 +183,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold" data-testid="total-duration">{formatDuration(stats.totalDuration)}</p>
-                      <p className="text-muted-foreground text-sm">Total Duration</p>
+                      <p className="text-muted-foreground text-sm">Duração Total</p>
                     </div>
                   </div>
                 </div>
@@ -190,7 +195,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold" data-testid="unique-artists">{stats.uniqueArtists}</p>
-                      <p className="text-muted-foreground text-sm">Artists</p>
+                      <p className="text-muted-foreground text-sm">Artistas</p>
                     </div>
                   </div>
                 </div>
@@ -201,12 +206,12 @@ export default function Home() {
             <div className="bg-card rounded-lg border border-border">
               <div className="p-6 border-b border-border">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Music Library</h3>
+                  <h3 className="text-lg font-semibold">Biblioteca de Músicas</h3>
                   <div className="flex items-center space-x-4">
                     <div className="md:hidden">
                       <Input
                         type="text"
-                        placeholder="Search..."
+                        placeholder="Buscar..."
                         className="w-32"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -218,10 +223,10 @@ export default function Home() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="recent">Recent</SelectItem>
-                        <SelectItem value="title">Title A-Z</SelectItem>
-                        <SelectItem value="artist">Artist A-Z</SelectItem>
-                        <SelectItem value="duration">Duration</SelectItem>
+                        <SelectItem value="recent">Recentes</SelectItem>
+                        <SelectItem value="title">Título A-Z</SelectItem>
+                        <SelectItem value="artist">Artista A-Z</SelectItem>
+                        <SelectItem value="duration">Duração</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

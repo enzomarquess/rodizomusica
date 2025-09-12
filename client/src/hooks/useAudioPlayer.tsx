@@ -35,7 +35,7 @@ export function useAudioPlayer() {
     const handleError = (e: Event) => {
       console.error('Audio error:', e);
       setIsPlaying(false);
-      setError('Unable to play this audio file');
+      setError('Não foi possível reproduzir este arquivo de áudio');
     };
 
     audio.addEventListener('timeupdate', handleTimeUpdate);
@@ -82,7 +82,7 @@ export function useAudioPlayer() {
     } catch (error) {
       console.error('Error playing track:', error);
       setIsPlaying(false);
-      setError('Unable to play this audio file');
+      setError('Não foi possível reproduzir este arquivo de áudio');
     }
   };
 
@@ -103,7 +103,7 @@ export function useAudioPlayer() {
     } catch (error) {
       console.error('Error toggling playback:', error);
       setIsPlaying(false);
-      setError('Unable to play this audio file');
+      setError('Não foi possível reproduzir este arquivo de áudio');
     }
   };
 

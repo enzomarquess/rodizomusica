@@ -55,12 +55,12 @@ export default function TrackList({ tracks, isLoading, currentTrack, onTrackSele
         <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
           <Play className="h-8 w-8 text-muted-foreground" />
         </div>
-        <h3 className="text-lg font-semibold mb-2">No music found</h3>
+        <h3 className="text-lg font-semibold mb-2">Nenhuma música encontrada</h3>
         <p className="text-muted-foreground mb-4">
-          Add MP3 files to the <code className="bg-muted px-2 py-1 rounded text-sm">/public/music</code> folder to get started.
+          Adicione arquivos MP3 na pasta <code className="bg-muted px-2 py-1 rounded text-sm">/public/music</code> para começar.
         </p>
         <Button variant="outline" data-testid="refresh-library">
-          Refresh Library
+          Atualizar Biblioteca
         </Button>
       </div>
     );
@@ -71,10 +71,10 @@ export default function TrackList({ tracks, isLoading, currentTrack, onTrackSele
       {/* Track Header */}
       <div className="grid grid-cols-12 gap-4 py-2 px-4 text-xs font-medium text-muted-foreground uppercase tracking-wider border-b border-border mb-4">
         <div className="col-span-1">#</div>
-        <div className="col-span-6 md:col-span-5">Title</div>
-        <div className="hidden md:block col-span-3">Artist</div>
-        <div className="col-span-3 md:col-span-2">Duration</div>
-        <div className="col-span-2 md:col-span-1">Actions</div>
+        <div className="col-span-6 md:col-span-5">Título</div>
+        <div className="hidden md:block col-span-3">Artista</div>
+        <div className="col-span-3 md:col-span-2">Duração</div>
+        <div className="col-span-2 md:col-span-1">Ações</div>
       </div>
       
       {/* Track List */}
