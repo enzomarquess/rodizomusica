@@ -1,0 +1,8 @@
+# This directory contains MP3 files for the music streaming application
+# Add your MP3 files here to populate the music library
+# 
+# Supported filename formats:
+# - "Artist - Title.mp3" (recommended)
+# - "Title.mp3"
+#
+# The application will automatically scan this directory and add new files to the library
