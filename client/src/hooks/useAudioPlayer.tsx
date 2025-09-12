@@ -7,6 +7,7 @@ export function useAudioPlayer() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(70);
+  const [error, setError] = useState<string | null>(null);
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -34,6 +35,7 @@ export function useAudioPlayer() {
     const handleError = (e: Event) => {
       console.error('Audio error:', e);
       setIsPlaying(false);
+      setError('Unable to play this audio file');
     };
 
     audio.addEventListener('timeupdate', handleTimeUpdate);
@@ -60,6 +62,9 @@ export function useAudioPlayer() {
 
     const audio = audioRef.current;
     
+    // Clear any previous errors
+    setError(null);
+    
     // If it's the same track, just toggle play/pause
     if (currentTrack?.id === track.id) {
       togglePlayPause();
@@ -77,6 +82,7 @@ export function useAudioPlayer() {
     } catch (error) {
       console.error('Error playing track:', error);
       setIsPlaying(false);
+      setError('Unable to play this audio file');
     }
   };
 
@@ -92,10 +98,12 @@ export function useAudioPlayer() {
       } else {
         await audio.play();
         setIsPlaying(true);
+        setError(null); // Clear errors on successful play
       }
     } catch (error) {
       console.error('Error toggling playback:', error);
       setIsPlaying(false);
+      setError('Unable to play this audio file');
     }
   };
 
@@ -119,6 +127,7 @@ export function useAudioPlayer() {
     currentTime,
     duration,
     volume,
+    error,
     playTrack,
     togglePlayPause,
     setCurrentTime: handleSetCurrentTime,

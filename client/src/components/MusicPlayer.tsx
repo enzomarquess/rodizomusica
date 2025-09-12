@@ -10,6 +10,7 @@ interface MusicPlayerProps {
   currentTime: number;
   duration: number;
   volume: number;
+  error?: string | null;
   onPlayPause: () => void;
   onSeek: (time: number) => void;
   onVolumeChange: (volume: number) => void;
@@ -27,6 +28,7 @@ export default function MusicPlayer({
   currentTime,
   duration,
   volume,
+  error,
   onPlayPause,
   onSeek,
   onVolumeChange,
@@ -78,6 +80,9 @@ export default function MusicPlayer({
               <div className="min-w-0">
                 <p className="font-medium truncate" data-testid="current-track-title">{currentTrack.title}</p>
                 <p className="text-sm text-muted-foreground truncate" data-testid="current-track-artist">{currentTrack.artist}</p>
+                {error && (
+                  <p className="text-xs text-destructive truncate" data-testid="player-error">{error}</p>
+                )}
               </div>
               <Button variant="ghost" size="sm" className="ml-3" data-testid="favorite-button">
                 <Heart className="h-4 w-4" />
@@ -159,6 +164,9 @@ export default function MusicPlayer({
           <div className="flex-1 min-w-0">
             <p className="font-medium truncate" data-testid="mobile-current-track-title">{currentTrack.title}</p>
             <p className="text-sm text-muted-foreground truncate" data-testid="mobile-current-track-artist">{currentTrack.artist}</p>
+            {error && (
+              <p className="text-xs text-destructive truncate" data-testid="mobile-player-error">{error}</p>
+            )}
           </div>
           <Button 
             size="sm"

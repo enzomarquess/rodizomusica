@@ -45,6 +45,7 @@ export default function Home() {
     currentTime,
     duration,
     volume,
+    error,
     playTrack,
     togglePlayPause,
     setCurrentTime,
@@ -245,6 +246,7 @@ export default function Home() {
         currentTime={currentTime}
         duration={duration}
         volume={volume}
+        error={error}
         onPlayPause={togglePlayPause}
         onSeek={setCurrentTime}
         onVolumeChange={setVolume}
